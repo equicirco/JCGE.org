@@ -6,28 +6,23 @@ reference model. For full workflows and modeling guidance, see the
 
 ## Prerequisites
 
-- Julia 1.9+ installed and on your PATH.
+- Julia 1.10 or later installed and on your PATH.
 - A clean project environment (recommended).
 
 ## Install
 
-Create or activate a project before adding packages:
+Create or activate a project and install the packages used in these guides.
 
 ```julia
 import Pkg
 Pkg.activate(".")
-```
-
-Then add the core packages:
-
-```julia
-import Pkg
 Pkg.add([
     "JCGECore",
     "JCGEBlocks",
     "JCGERuntime",
     "JCGECalibrate",
     "JCGEOutput",
+    "JCGEExamples",
 ])
 ```
 
@@ -40,13 +35,20 @@ result = JCGEExamples.StandardCGE.solve()
 
 ## Inspect results
 
-The returned `result` contains the solved model and output artifacts. Typical next
-steps include inspecting reports and exporting tables via `JCGEOutput`.
+Collect the solved values and diagnostics with `JCGEOutput`. The tidy rows
+contain variable levels and any available duals and accounting checks.
+
+```julia
+using JCGEOutput
+
+results = collect_results(result)
+rows = tidy(results)
+```
 
 ## Solver note
 
-For MCP models, PATHSolver is required. See the [Imports guide](guides/imports.md)
-for license setup.
+For mixed complementarity models, see the
+[PATHSolver setup in Running Models](guides/running.md#Solvers).
 
 ## Agent interface
 
@@ -67,5 +69,7 @@ model.
 ## Next steps
 
 - Read the [Modeling guide](guides/modeling.md) to understand blocks and model structure.
+- Try [policy optimization](guides/optimization.md) to search for
+  a policy that meets an objective and an outcome constraint.
 - Follow the [Calibration](guides/calibration.md) and [Output](guides/output.md)
   guides for data workflows and reporting.

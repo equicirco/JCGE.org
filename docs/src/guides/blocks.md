@@ -37,6 +37,34 @@ Blocks take parameters from calibrated data. Keep parameter names consistent
 across blocks so calibration outputs can be reused. Prefer explicit mappings
 over implicit defaults when building large models.
 
+### CET sales allocation
+
+Use constant elasticity of transformation (CET) to allocate supply across
+destinations. The `transformation`, `cet_xxd_e`, and `multiregion_trade` blocks
+take a CET power exponent through `phi`, `rhot`, and `cet_exponent`, respectively.
+For a positive finite transformation elasticity `psi`, use `1 + 1 / psi`.
+For example, elasticity 2 gives an exponent of 1.5.
+
+Exponent 1 gives the exact linear case of perfect transformation. The
+destination prices and the rest of the equilibrium system determine the
+allocation. Scale and output shares determine how the destination quantities
+enter the transformation. The [JCGEBlocks documentation](https://Blocks.JCGE.org)
+gives the block-specific conventions for output taxes and inventory.
+
+## Inventory accounting
+
+Choose one inventory treatment for output allocation, goods-market clearing,
+and saving–investment accounting.
+
+- With `:stock_change`, positive inventory accumulation is retained from
+  gross output before sales. Market demand excludes that retained output.
+- With `:marketed_demand`, gross output is allocated to sales and inventory
+  accumulation enters final or composite demand.
+
+Both treatments include the value of inventory changes in saving–investment
+accounting. Pass the same `inventory_treatment` to the inventory-aware blocks
+in a model so each physical change enters the goods balance once.
+
 ## Auxiliary quantities
 
 `quantity_link`, `quantity_transformation`, `quantity_balance`, and

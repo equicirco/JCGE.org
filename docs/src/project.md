@@ -28,6 +28,8 @@ data structures and explicit interfaces:
   defined in `JCGEBlocks`.
 - Model execution, solver orchestration, and generic experiment workflows run
   through `JCGERuntime`.
+- `JCGEOptimize` searches over bounded policy decisions or model parameters
+  using objectives and constraints evaluated from solved models.
 - Calibration workflows live in `JCGECalibrate`.
 - Reporting, export, and baseline-referenced satellite quantities live in
   `JCGEOutput`.
@@ -49,7 +51,9 @@ data structures and explicit interfaces:
 1. Define model structure and blocks ([Modeling](guides/modeling.md)).
 2. Calibrate parameters and data to the canonical schema ([Calibration](guides/calibration.md)).
 3. Run models through the runtime and solver integration ([Running](guides/running.md)).
-4. Generate outputs, reports, and exports ([Output](guides/output.md)).
+4. Optionally search for a policy that meets objectives and constraints
+   ([Policy Optimization](guides/optimization.md)).
+5. Generate outputs, reports, and exports ([Output](guides/output.md)).
 
 See the [Guides](guides/modeling.md) section for detailed steps across each stage.
 

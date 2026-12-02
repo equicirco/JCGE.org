@@ -3,14 +3,17 @@
 This guide covers how to run models, configure solvers, and work with scenarios.
 For structural modeling steps, see the [Modeling guide](modeling.md).
 
-The `JCGEExamples` package provides reference models ported from the literature.
-Each model exposes a `model`, `baseline`, and `solve` entry point.
+The `JCGEExamples` package includes equilibrium models that can be run
+directly. StandardCGE, for example, provides `model`, `baseline`, and `solve`.
 
 ```julia
 using JCGEExamples
 
 result = JCGEExamples.StandardCGE.solve()
 ```
+
+The no-argument call uses the bundled StandardCGE calibration. You can also
+supply your own SAM file or table.
 
 For a multi-region reference model with bilateral trade and a declared shock:
 
@@ -25,9 +28,13 @@ result = JCGEExamples.GTAP7.solve(
 )
 ```
 
-The GTAP7 fixture is synthetic and open; licensed GTAP data are not bundled.
-Its `:trade_cost` scenario changes a calibrated route delivery wedge, rather
-than representing a tariff or a transport-margin account.
+GTAP7 includes an open synthetic fixture and uses perfect CET transformation
+in its reference calibration. Its `:trade_cost` scenario changes the transport
+services required per unit shipped on a route. The global transport pool
+sources those services from regional suppliers, who receive the freight
+payments. For a local, calibrated GTAP Standard 7 parameter export, use
+`GTAP7.full_model` with the input format documented by
+[JCGEExamples](https://Examples.JCGE.org).
 
 The same compact fixture and counterfactual interface are also available as an
 explicit mixed-complementarity formulation for PATH:
@@ -38,17 +45,22 @@ using JCGEExamples.GTAP7MCP
 result = GTAP7MCP.solve()
 ```
 
+For an example with multiple equilibria, `KEHOMGE` uses three starting price
+vectors in its bundled calibration to reproduce distinct solutions.
+
 ## Build a spec and run it
 
-You can also run a custom `RunSpec` directly once it is validated:
+Use the following steps once `spec` is defined and Ipopt is installed in the
+active project.
 
 ```julia
-using JCGERuntime, Ipopt
+using JCGECore, JCGERuntime, Ipopt
 
-report = validate_model(spec)
+report = validate_spec(spec)
 report.ok || error("Model validation failed")
 
 result = run!(spec; optimizer=Ipopt.Optimizer)
+diagnostics = validate_model(result.context)
 ```
 
 `run!` compiles the closure conditions marked `:enforce` and evaluates any
@@ -58,8 +70,8 @@ equation inventory but are not supplied to the solver. See
 
 ## Solvers
 
-- NLP models: Ipopt (`Ipopt.Optimizer`)
-- MCP models: PATHSolver (`PATHSolver.Optimizer`)
+- Nonlinear programming (NLP) models use Ipopt (`Ipopt.Optimizer`).
+- Mixed complementarity (MCP) models can use PATHSolver (`PATHSolver.Optimizer`).
 
 PATHSolver requires a license for larger problems. You can provide the license
 via environment variable:
@@ -111,6 +123,9 @@ records = JCGERuntime.Experiments.run_grid(specs;
 Serial execution remains the default. The distributed mode is meant for
 parameter-space and policy-grid exploration where each experiment can be solved
 independently.
+
+When the aim is to choose policy settings subject to an outcome constraint,
+see [Policy Optimization](optimization.md).
 
 ## Troubleshooting
 

@@ -78,6 +78,8 @@ checks = satellite_balances(scenario_quantities, calibration.physical_balances)
 ```
 
 `satellite_reference` stores the solved zero-policy value of every driver.
+Each anchor needs a positive calibration driver. The solved reference driver
+must be finite and strictly positive because projections divide by it.
 Using that reference makes the baseline projection reproduce its observed
 physical quantities exactly and gives every scenario the same denominator.
 `satellite_calibration_report` makes any difference between monetary

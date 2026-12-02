@@ -12,6 +12,10 @@ Security: For vulnerabilities.
 
 ## [B] - Unreleased
 ### Added
+- Policy Optimization guide covering `JCGEOptimize` and the StandardCGE
+  production-tax example using Differential Evolution.
+- Blocks guide coverage of CET power exponents and the exact linear case of
+  perfect transformation.
 - Import-guide and package-catalogue coverage for `JCGEImportData` 0.2.0:
   released BEA, Eurostat, FIGARO, and OECD source support; normalized source
   tables; balance diagnostics; Model-D transformation; and retained source
@@ -33,9 +37,16 @@ Security: For vulnerabilities.
   LaTeX layout for long relations and domains.
 
 ### Changed
+- Running Models and package guidance now covers GTAP7 transport services,
+  the calibrated full-data input format, and the updated reference examples.
 - The AI Agent Interface guide now distinguishes the generic MCP server from a
   separate application host. JCGE model packages remain MCP-independent; an
   external host imports and registers only the model operations it exposes.
+
+### Fixed
+- Website examples use the released model assembly, validation, calibration,
+  and results interfaces.
+- Clarify inventory conventions, satellite projection inputs, and solver setup.
 
 ## [A] - 2026-01-17
 ### Added

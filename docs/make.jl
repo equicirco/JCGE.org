@@ -28,6 +28,7 @@ makedocs(
             "Modeling" => "guides/modeling.md",
             "Closures & Checks" => "guides/closures.md",
             "Running Models" => "guides/running.md",
+            "Policy Optimization" => "guides/optimization.md",
             "Blocks" => "guides/blocks.md",
             "Calibration" => "guides/calibration.md",
             "Output & Reporting" => "guides/output.md",

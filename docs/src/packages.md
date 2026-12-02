@@ -8,6 +8,7 @@ summarizes responsibilities and typical usage.
 | `JCGECore` | RunSpec, sections, sets/mappings, scenarios, validation, and closure-condition roles | Define model structure and closure choices |
 | `JCGEBlocks` | Reusable CGE blocks, auxiliary-quantity equations, and stable equation-condition keys | Assemble production/household/market systems, make supplementary quantities endogenous, and declare accounting checks |
 | `JCGERuntime` | Role-aware compilation, solver execution, residual diagnostics, and experiment workflows | Solve a RunSpec and run parameter/policy batches |
+| `JCGEOptimize` | Optimization around equilibrium models | Search bounded policy decisions or model parameters with objectives and outcome constraints |
 | `JCGECalibrate` | SAM loading and calibration | Derive parameters and starting values |
 | `JCGEOutput` | Equation rendering, results containers, accounting-check reporting, and satellite quantities | Export equations, tidy results, physical-flow projections, balance checks, and DualSignals |
 | `JCGEExamples` | Reference models and scenarios | Canonical model ports, documented input contracts, and solver-backed scenario examples |
@@ -25,13 +26,18 @@ those package docs.
 literature-based CGE formulations. Its GTAP7 example is an independent,
 data-driven implementation of the core GTAP Standard 7 multi-region structure.
 It demonstrates CDE private demand, bilateral Armington sourcing and CET sales
-allocation, regional external accounts, and global saving--investment closure
-using a small open synthetic fixture. It also provides declared shocks to factor
-endowments, productivity, taxes, demand preferences, private saving, and route
-delivery costs. The full model and its input contract are documented in
+allocation, transport services, regional external accounts, and global
+saving--investment closure using a small open synthetic fixture. It also
+provides declared shocks to factor endowments, productivity, taxes, demand
+preferences, private saving, and route delivery costs. The full model and its
+input contract are documented in
 [JCGEExamples](https://Examples.JCGE.org). `GTAP7MCP` is its PATH/MCP
 companion: it uses the same compact fixture and declared counterfactuals while
 pairing the equilibrium conditions explicitly with their model variables.
+
+`StandardCGEPolicyOptimization` uses `JCGEOptimize` to search for production-tax
+rates under a government revenue constraint. See the
+[Policy Optimization guide](guides/optimization.md) for the example.
 
 ## Resources
 
@@ -40,6 +46,7 @@ pairing the equilibrium conditions explicitly with their model variables.
 | `JCGECore` | <https://github.com/equicirco/JCGECore.jl> | <https://Core.JCGE.org> |
 | `JCGEBlocks` | <https://github.com/equicirco/JCGEBlocks.jl> | <https://Blocks.JCGE.org> |
 | `JCGERuntime` | <https://github.com/equicirco/JCGERuntime.jl> | <https://Runtime.JCGE.org> |
+| `JCGEOptimize` | <https://github.com/equicirco/JCGEOptimize.jl> | <https://Optimize.JCGE.org> |
 | `JCGECalibrate` | <https://github.com/equicirco/JCGECalibrate.jl> | <https://Calibrate.JCGE.org> |
 | `JCGEOutput` | <https://github.com/equicirco/JCGEOutput.jl> | <https://Output.JCGE.org> |
 | `JCGEExamples` | <https://github.com/equicirco/JCGEExamples.jl> | <https://Examples.JCGE.org> |

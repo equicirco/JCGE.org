@@ -23,28 +23,37 @@ Key ideas:
 
 ## 2. Build a RunSpec
 
-A RunSpec is the structural description of a model: sets, mappings, sections,
-blocks, and closures. It is a readable definition of the economic structure
-separate from any specific calibration dataset.
+A `RunSpec` combines a model's sets, mappings, and blocks with its closure
+and scenario. Start with the bundled StandardCGE specification to follow the
+validation and solve steps below.
+
+```julia
+using JCGEExamples
+
+spec = JCGEExamples.StandardCGE.model()
+```
+
+To assemble your own specification, group the blocks into sections and pass
+the closure and scenario to `build_spec`. This fragment assumes that your
+model defines `sets`, `mappings`, `production_block`, and `market_block`.
+Include the remaining demand, income, and equilibrium conditions required by
+your model.
 
 ```julia
 using JCGECore
 using JCGEBlocks
 
-sets = Sets(goods, activities, factors, institutions)
-mappings = Mappings(Dict(a => a for a in activities))
-
-prod = production(:prod, activities, factors, goods; form=:cd, params=prod_params)
-market = composite_market_clearing(:market, goods, activities)
-numeraire = numeraire(:numeraire, :factor, :LAB, 1.0)
-
+numeraire_block = numeraire(:numeraire, :factor, :LAB, 1.0)
+closure = ClosureSpec(:LAB; kind = :factor)
+scenario = ScenarioSpec(:baseline, Dict{Symbol,Any}())
 sections = [
-    section(:production, [prod]),
-    section(:markets, [market]),
-    section(:closure, [numeraire]),
+    section(:production, Any[production_block]),
+    section(:markets, Any[market_block]),
+    section(:closure, Any[numeraire_block]),
 ]
 
-spec = build_spec("MyModel", sets, mappings, sections)
+custom_spec = build_spec("MyModel", sets, mappings, sections;
+    closure = closure, scenario = scenario)
 ```
 
 ### Common block types
@@ -74,15 +83,20 @@ diagnostics.
 ## 3. Validate
 
 ```julia
-using JCGERuntime
-report = validate_model(spec)
+using JCGECore
+
+report = validate_spec(spec)
 report.ok || error("Model validation failed")
 ```
 
-Validation checks block consistency, coverage of sets, and structural integrity
-before solving. It is a good place to catch missing mappings or parameters.
+Use `validate_spec` to check the sets, structure, and closure before solving.
+Use `validate_model(result.context)` to inspect the built model and its
+residuals after solving.
 
 ## 4. Solve
+
+Install Ipopt in the active project with `Pkg.add("Ipopt")` before using
+it as the solver here.
 
 ```julia
 using JCGERuntime, Ipopt

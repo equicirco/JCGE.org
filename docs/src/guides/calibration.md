@@ -1,14 +1,17 @@
 # Calibration
 
-`JCGECalibrate` converts SAM and IO data into calibrated parameters and starting
-values. The calibration process is model-agnostic but assumes a canonical input
-schema. The goal is a consistent benchmark where accounting identities and
-zero-profit conditions hold.
+`JCGECalibrate` loads canonical sets, parameters, and social accounting
+matrices (SAMs). Its SAM calibration helpers derive starting values and
+parameters for the production, demand, trade, and fiscal structure used by
+StandardCGE. Other specifications use the calibrated inputs and formulas
+appropriate to their own equations. See [Imports](imports.md) for preparing
+source tables before constructing your model's SAM.
 
 ## Inputs
 
 - `sam.csv`: square SAM matrix with labeled rows/columns
-- `sets.csv`: canonical lists of goods, activities, factors, and institutions
+- `sets.csv`: lists of goods, activities, factors, and institutions with
+  `set` and `item` columns
 - Optional: `subsets.csv`, `labels.csv`, `mappings.csv`, `params.csv`
 
 The [Imports guide](imports.md) describes the canonical schema and how to build
@@ -30,15 +33,19 @@ the monetary model and the physical data layer.
 
 ## Typical workflow
 
+This example uses the SAM bundled with `JCGEExamples.StandardCGE`.
+
 ```julia
-using JCGECalibrate
-sam = load_sam_table("path/to/sam.csv"; goods=..., factors=...)
+using JCGECalibrate, JCGEExamples
+
+sam_path = joinpath(JCGEExamples.StandardCGE.datadir(), "sam_2_2.csv")
+sam = load_sam_table(sam_path; goods = ["BRD", "MLK"], factors = ["CAP", "LAB"])
 start = compute_starting_values(sam)
 params = compute_calibration_params(sam, start)
 ```
 
-Calibration is deterministic and should produce a consistent benchmark that
-satisfies model accounting identities.
+For your own SAM, supply the corresponding account labels. Check that the
+calibrated values reproduce the baseline for the equations in your model.
 
 ## Validating calibration
 
