@@ -50,3 +50,6 @@ Pkg.add("JCGEOptimize")
 
 The [JCGEOptimize documentation](https://Optimize.JCGE.org) provides the API
 for defining and evaluating a search.
+
+To make a search available to agents, see
+[Run a Policy Search through MCP](agents.md#Run-a-Policy-Search-through-MCP).

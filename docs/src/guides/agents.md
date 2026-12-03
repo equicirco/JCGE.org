@@ -110,6 +110,21 @@ project-specific model requires a separate host that imports the model and
 registers its selected public workflows with the server. This does not require
 the model package itself to depend on the agent interface.
 
+## Run a Policy Search through MCP
+
+Use `jcge_capabilities` to discover `JCGEOptimize`, `jcge_list_examples` to find
+`StandardCGEPolicyOptimization`, and `jcge_modeling_guide` for guidance on
+setting up a policy search.
+
+To expose a search, the model host registers it as a named experiment. The
+experiment defines the policy decisions and bounds, the objective, outcome
+constraints, and the evaluation budget. Call `jcge_run_experiment` with the
+registered model and experiment names. The StandardCGE example returns the best
+feasible production-tax rates found and the checked outcomes alongside the
+reference outcomes.
+
+See the [AgentInterface host setup example](https://agentinterface.jcge.org/stable/model-integration/#Policy-Optimization-Experiments).
+
 ## Main Tools
 
 The MCP tool surface includes:

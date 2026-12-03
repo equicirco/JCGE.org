@@ -1,6 +1,6 @@
 # JCGE Changelog
 All notable changes to this project will be documented in this file.
-Releases use semantic versioning as in 'MAJOR.MINOR.PATCH'.
+Documentation releases use lettered versions.
 
 ## Change entries
 Added: For new features that have been added.
@@ -10,10 +10,12 @@ Removed: For features removed in this release.
 Fixed: For any bug fixes.
 Security: For vulnerabilities.
 
-## [B] - Unreleased
+## [B] - 2026-12-03
 ### Added
 - Policy Optimization guide covering `JCGEOptimize` and the StandardCGE
   production-tax example using Differential Evolution.
+- AI Agent Interface guidance for discovering `JCGEOptimize` and running
+  registered policy searches with `jcge_run_experiment`.
 - Blocks guide coverage of CET power exponents and the exact linear case of
   perfect transformation.
 - Import-guide and package-catalogue coverage for `JCGEImportData` 0.2.0:

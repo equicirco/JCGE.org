@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 title: JCGE - Julia Computable General Equilibrium Framework.
 message: >-
-  A - Initial public release of framework documentation.
+  B - Expands the framework documentation on policy optimization, MCP workflows,
+  data preparation, model solving, and reporting.
 type: software
 doi: 10.5281/zenodo.18282436
 authors:
